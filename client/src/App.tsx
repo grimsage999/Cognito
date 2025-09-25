@@ -30,10 +30,10 @@ function Router() {
       
       {/* Main application routes - only for authenticated users who completed onboarding */}
       <Route path="/dashboard">
-        {isAuthenticated && hasCompletedOnboarding ? <Dashboard /> : <LandingPage />}
+        {isAuthenticated && hasCompletedOnboarding ? <div className="app-theme"><Dashboard /></div> : <LandingPage />}
       </Route>
       <Route path="/email-analysis">
-        {isAuthenticated && hasCompletedOnboarding ? <EmailAnalysis /> : <LandingPage />}
+        {isAuthenticated && hasCompletedOnboarding ? <div className="app-theme"><EmailAnalysis /></div> : <LandingPage />}
       </Route>
       
       {/* Demo route */}
