@@ -8,6 +8,7 @@ import Dashboard from "@/pages/dashboard";
 import EmailAnalysis from "@/pages/email-analysis";
 import LandingPage from "@/pages/landing";
 import OnboardingPage from "@/pages/onboarding";
+import DemoPage from "@/pages/demo";
 
 function Router() {
   const { isAuthenticated, isLoading, user } = useAuth();
@@ -25,10 +26,13 @@ function Router() {
   }
   
   // Check if user has completed onboarding (this can be stored in user profile)
-  const hasCompletedOnboarding = user?.role && user.role !== 'new';
+  const hasCompletedOnboarding = user && typeof user === 'object' && 'role' in user && user.role && user.role !== 'new';
 
   return (
     <Switch>
+      {/* Demo route - accessible to all users - MUST be first to avoid fallback capture */}
+      <Route path="/demo" component={DemoPage} />
+      
       {/* Show landing page for unauthenticated users or loading state */}
       {!isAuthenticated ? (
         <>
@@ -56,29 +60,6 @@ function Router() {
           <Route component={() => <div className="app-theme"><Dashboard /></div>} />
         </>
       )}
-      
-      {/* Demo route - accessible to all */}
-      <Route path="/demo">
-        <div className="min-h-screen flex items-center justify-center bg-background">
-          <div className="text-center max-w-2xl mx-auto p-8">
-            <h1 className="text-3xl font-bold text-foreground mb-4">COGNITO Demo</h1>
-            <p className="text-xl text-muted-foreground mb-8">
-              Experience AI-powered email threat analysis in action. 
-              Real SOC analysts using COGNITO reduce their analysis time from 10 minutes to under 1 minute.
-            </p>
-            <div className="bg-card/50 rounded-lg p-6 border border-border">
-              <p className="text-muted-foreground">
-                Demo environment coming soon. Ready to try the real thing?
-              </p>
-              <div className="mt-4 space-x-4">
-                <a href="/api/login" className="inline-flex items-center justify-center rounded-md text-sm font-medium ring-offset-background transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring focus-visible:ring-offset-2 disabled:pointer-events-none disabled:opacity-50 bg-primary text-primary-foreground hover:bg-primary/90 h-10 px-4 py-2">
-                  Start Free Trial
-                </a>
-              </div>
-            </div>
-          </div>
-        </div>
-      </Route>
     </Switch>
   );
 }
