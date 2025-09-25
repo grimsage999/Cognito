@@ -3,116 +3,275 @@
 @tailwind utilities;
 
 :root {
-  /* COGNITO Light Theme - Clean & Professional */
-  --background: hsl(210, 40%, 98%); /* #F9FAFB equivalent */
-  --foreground: hsl(222, 84%, 5%); /* Dark text */
-  --card: hsl(0, 0%, 100%); /* Pure white cards */
-  --card-foreground: hsl(222, 84%, 5%);
-  --popover: hsl(0, 0%, 100%);
-  --popover-foreground: hsl(222, 84%, 5%);
-  --primary: hsl(221, 83%, 53%); /* #3B82F6 */
-  --primary-foreground: hsl(0, 0%, 100%);
-  --secondary: hsl(210, 40%, 94%); /* Light gray */
-  --secondary-foreground: hsl(222, 84%, 5%);
-  --muted: hsl(210, 40%, 94%);
-  --muted-foreground: hsl(215, 16%, 47%); /* Medium gray text */
-  --accent: hsl(221, 83%, 53%); /* Same as primary for consistency */
-  --accent-foreground: hsl(0, 0%, 100%);
-  --destructive: hsl(0, 84%, 60%);
-  --destructive-foreground: hsl(0, 0%, 98%);
-  --border: hsl(214, 32%, 91%); /* Light border */
-  --input: hsl(214, 32%, 91%);
-  --ring: hsl(221, 83%, 53%);
+  /* COGNITO Light Theme - Professional Design Excellence */
+  /* Color tokens as channel triplets for alpha support */
+  --background: 210 40% 98%; /* #F9FAFB - Clean background */
+  --foreground: 222 84% 4%; /* Deep dark text for optimal contrast */
+  --card: 0 0% 100%; /* Pure white cards */
+  --card-foreground: 222 84% 4%;
+  --popover: 0 0% 100%;
+  --popover-foreground: 222 84% 4%;
+  --primary: 221 83% 53%; /* #3B82F6 - Primary brand color */
+  --primary-foreground: 0 0% 100%;
+  --secondary: 210 40% 96%; /* Softer secondary */
+  --secondary-foreground: 222 84% 4%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 45%; /* Refined muted text */
+  --accent: 268 83% 57%; /* Distinct accent for highlights */
+  --accent-foreground: 0 0% 100%;
+  --destructive: 0 84% 55%; /* Refined error red */
+  --destructive-foreground: 0 0% 98%;
+  --success: 120 84% 45%; /* Success green */
+  --success-foreground: 0 0% 98%;
+  --warning: 45 84% 55%; /* Warning amber */
+  --warning-foreground: 0 0% 98%;
+  --border: 214 32% 91%; /* Subtle borders */
+  --input: 214 32% 91%;
+  --ring: 221 83% 53%;
   --radius: 8px;
-  --chart-1: hsl(221, 83%, 53%);
-  --chart-2: hsl(280, 100%, 70%);
-  --chart-3: hsl(120, 100%, 50%);
-  --chart-4: hsl(45, 100%, 50%);
-  --chart-5: hsl(15, 100%, 60%);
-  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', system-ui, sans-serif;
-  --font-mono: 'SF Mono', Monaco, 'Consolas', monospace;
+  
+  /* Typography Scale - Mathematical Progression */
+  --font-size-xs: 0.75rem;    /* 12px */
+  --font-size-sm: 0.875rem;   /* 14px */
+  --font-size-base: 1rem;     /* 16px */
+  --font-size-lg: 1.125rem;   /* 18px */
+  --font-size-xl: 1.25rem;    /* 20px */
+  --font-size-2xl: 1.5rem;    /* 24px */
+  --font-size-3xl: 1.875rem;  /* 30px */
+  --font-size-4xl: 2.25rem;   /* 36px */
+  --font-size-5xl: 3rem;      /* 48px */
+  --font-size-6xl: 3.75rem;   /* 60px */
+  
+  /* Spacing Scale - Consistent Mathematical Progression */
+  --spacing-xs: 0.25rem;   /* 4px */
+  --spacing-sm: 0.5rem;    /* 8px */
+  --spacing-md: 0.75rem;   /* 12px */
+  --spacing-lg: 1rem;      /* 16px */
+  --spacing-xl: 1.5rem;    /* 24px */
+  --spacing-2xl: 2rem;     /* 32px */
+  --spacing-3xl: 3rem;     /* 48px */
+  --spacing-4xl: 4rem;     /* 64px */
+  --spacing-5xl: 6rem;     /* 96px */
+  --spacing-6xl: 8rem;     /* 128px */
+  
+  /* Enhanced Font System */
+  --font-sans: -apple-system, BlinkMacSystemFont, 'Segoe UI', 'Roboto', 'Inter', system-ui, sans-serif;
+  --font-mono: 'SF Mono', Monaco, 'Consolas', 'Fira Code', monospace;
+  --font-weight-light: 300;
+  --font-weight-normal: 400;
+  --font-weight-medium: 500;
+  --font-weight-semibold: 600;
+  --font-weight-bold: 700;
+  
+  /* Line Heights for Optimal Readability */
+  --line-height-tight: 1.25;
+  --line-height-normal: 1.5;
+  --line-height-relaxed: 1.75;
+  
+  /* Enhanced Chart Colors */
+  --chart-1: 221 83% 53%;
+  --chart-2: 268 83% 57%;
+  --chart-3: 120 84% 45%;
+  --chart-4: 45 84% 55%;
+  --chart-5: 0 84% 55%;
 }
 
 /* Main App Dark Theme - Keep for dashboard/email-analysis */
 .app-theme {
-  --background: hsl(220, 13%, 4%);
-  --foreground: hsl(220, 9%, 96%);
-  --card: hsl(220, 13%, 8%);
-  --card-foreground: hsl(220, 9%, 96%);
-  --popover: hsl(220, 13%, 8%);
-  --popover-foreground: hsl(220, 9%, 96%);
-  --primary: hsl(195, 100%, 50%);
-  --primary-foreground: hsl(220, 13%, 4%);
-  --secondary: hsl(220, 13%, 14%);
-  --secondary-foreground: hsl(220, 9%, 96%);
-  --muted: hsl(220, 13%, 14%);
-  --muted-foreground: hsl(220, 9%, 75%);
-  --accent: hsl(195, 100%, 60%);
-  --accent-foreground: hsl(220, 13%, 4%);
-  --destructive: hsl(0, 84%, 60%);
-  --destructive-foreground: hsl(0, 0%, 98%);
-  --border: hsl(220, 13%, 18%);
-  --input: hsl(220, 13%, 18%);
-  --ring: hsl(195, 100%, 50%);
+  --background: 220 13% 4%;
+  --foreground: 220 9% 96%;
+  --card: 220 13% 8%;
+  --card-foreground: 220 9% 96%;
+  --popover: 220 13% 8%;
+  --popover-foreground: 220 9% 96%;
+  --primary: 195 100% 50%;
+  --primary-foreground: 220 13% 4%;
+  --secondary: 220 13% 14%;
+  --secondary-foreground: 220 9% 96%;
+  --muted: 220 13% 14%;
+  --muted-foreground: 220 9% 75%;
+  --accent: 195 100% 60%;
+  --accent-foreground: 220 13% 4%;
+  --destructive: 0 84% 60%;
+  --destructive-foreground: 0 0% 98%;
+  --border: 220 13% 18%;
+  --input: 220 13% 18%;
+  --ring: 195 100% 50%;
 }
 
 @layer base {
   * {
-    @apply border-border;
+    border-color: hsl(var(--border));
   }
 
   body {
-    @apply font-sans antialiased bg-background text-foreground;
-    font-family: 'Inter', system-ui, sans-serif;
+    background-color: hsl(var(--background));
+    color: hsl(var(--foreground));
+    font-family: var(--font-sans);
+    line-height: var(--line-height-normal);
+    text-rendering: optimizeLegibility;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+  }
+  
+  /* Enhanced Typography Hierarchy */
+  h1 {
+    font-size: var(--font-size-5xl);
+    font-weight: var(--font-weight-bold);
+    line-height: var(--line-height-tight);
+    letter-spacing: -0.025em;
+  }
+  
+  h2 {
+    font-size: var(--font-size-4xl);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-tight);
+    letter-spacing: -0.02em;
+  }
+  
+  h3 {
+    font-size: var(--font-size-2xl);
+    font-weight: var(--font-weight-semibold);
+    line-height: var(--line-height-normal);
+  }
+  
+  h4 {
+    font-size: var(--font-size-xl);
+    font-weight: var(--font-weight-medium);
+    line-height: var(--line-height-normal);
+  }
+  
+  p {
+    font-size: var(--font-size-base);
+    line-height: var(--line-height-relaxed);
+  }
+  
+  /* Focus States for Accessibility */
+  *:focus-visible {
+    outline: 2px solid hsl(var(--ring));
+    outline-offset: 2px;
+    border-radius: var(--radius);
+  }
+  
+  /* Enhanced Button Focus */
+  button:focus-visible,
+  [role="button"]:focus-visible {
+    box-shadow: 0 0 0 2px hsl(var(--background)), 0 0 0 4px hsl(var(--ring));
   }
 }
 
 @layer utilities {
+  /* Enhanced Brand Gradient */
   .gradient-text {
-    background: linear-gradient(135deg, var(--primary), var(--accent));
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--accent)));
     -webkit-background-clip: text;
     background-clip: text;
     -webkit-text-fill-color: transparent;
+    background-size: 200% 200%;
+    animation: gradient-shift 3s ease-in-out infinite;
   }
   
+  @keyframes gradient-shift {
+    0%, 100% { background-position: 0% 50%; }
+    50% { background-position: 100% 50%; }
+  }
+  
+  /* Professional Spacing Utilities */
+  .section-spacing { padding: var(--spacing-5xl) 0; }
+  .container-spacing { padding: 0 var(--spacing-xl); }
+  .element-spacing { margin-bottom: var(--spacing-xl); }
+  .tight-spacing { margin-bottom: var(--spacing-md); }
+  
+  /* Enhanced Status Indicators */
   .status-pulse {
     animation: pulse 2s infinite;
   }
   
   .threat-glow {
-    box-shadow: 0 0 20px rgba(239, 68, 68, 0.3);
+    box-shadow: 0 0 20px hsl(var(--destructive) / 0.3);
+    border: 1px solid hsl(var(--destructive) / 0.5);
   }
   
   .safe-glow {
-    box-shadow: 0 0 20px rgba(34, 197, 94, 0.2);
+    box-shadow: 0 0 20px hsl(var(--success) / 0.2);
+    border: 1px solid hsl(var(--success) / 0.3);
   }
   
+  .warning-glow {
+    box-shadow: 0 0 20px hsl(var(--warning) / 0.3);
+    border: 1px solid hsl(var(--warning) / 0.5);
+  }
+  
+  /* Refined Grid Pattern */
   .cyber-grid {
     background-image: 
-      linear-gradient(rgba(6, 182, 212, 0.1) 1px, transparent 1px),
-      linear-gradient(90deg, rgba(6, 182, 212, 0.1) 1px, transparent 1px);
-    background-size: 20px 20px;
+      linear-gradient(hsl(var(--primary) / 0.08) 1px, transparent 1px),
+      linear-gradient(90deg, hsl(var(--primary) / 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
   }
   
+  /* Professional Card Styles */
+  .card-elevated {
+    box-shadow: 
+      0 1px 3px rgba(0, 0, 0, 0.05),
+      0 4px 12px rgba(0, 0, 0, 0.05);
+    transition: box-shadow 0.2s ease-in-out;
+  }
+  
+  .card-elevated:hover {
+    box-shadow: 
+      0 4px 12px rgba(0, 0, 0, 0.08),
+      0 8px 24px rgba(0, 0, 0, 0.08);
+  }
+  
+  /* Enhanced Scrollbars */
   .scroll-area {
     scrollbar-width: thin;
     scrollbar-color: var(--border) transparent;
   }
   
   .scroll-area::-webkit-scrollbar {
-    width: 6px;
+    width: 8px;
   }
   
   .scroll-area::-webkit-scrollbar-track {
     background: transparent;
+    border-radius: 4px;
   }
   
   .scroll-area::-webkit-scrollbar-thumb {
     background: var(--border);
-    border-radius: 3px;
+    border-radius: 4px;
+    border: 2px solid transparent;
+    background-clip: content-box;
   }
   
   .scroll-area::-webkit-scrollbar-thumb:hover {
     background: var(--muted-foreground);
+    background-clip: content-box;
+  }
+  
+  /* Professional Button Enhancements */
+  .btn-primary {
+    background: linear-gradient(135deg, hsl(var(--primary)), hsl(var(--primary) / 0.9));
+    box-shadow: 0 2px 8px hsl(var(--primary) / 0.2);
+    transition: all 0.2s ease-in-out;
+  }
+  
+  .btn-primary:hover {
+    box-shadow: 0 4px 16px hsl(var(--primary) / 0.3);
+    transform: translateY(-1px);
+  }
+  
+  /* Loading States */
+  .loading-shimmer {
+    background: linear-gradient(90deg, transparent, hsl(var(--muted)), transparent);
+    background-size: 200% 100%;
+    animation: shimmer 1.5s infinite;
+  }
+  
+  @keyframes shimmer {
+    0% { background-position: -200% 0; }
+    100% { background-position: 200% 0; }
   }
 }

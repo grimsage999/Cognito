@@ -9,19 +9,25 @@ export default function LandingPage() {
   return (
     <div className="min-h-screen bg-background">
       {/* Navigation */}
-      <nav className="border-b border-border">
-        <div className="container mx-auto px-6 lg:px-8">
-          <div className="flex justify-between items-center h-16">
-            <div className="flex items-center space-x-2">
-              <img src={cognitoLogo} alt="COGNITO" className="h-8 w-8" />
-              <span className="text-xl font-bold text-primary">COGNITO</span>
-            </div>
-            <div className="flex items-center space-x-4">
+      <nav className="border-b border-border bg-card/80 backdrop-blur-sm sticky top-0 z-50">
+        <div className="container mx-auto container-spacing">
+          <div className="flex justify-between items-center h-20">
+            <Link href="/" className="flex items-center space-x-3 group" data-testid="logo-home">
+              <div className="relative">
+                <img src={cognitoLogo} alt="COGNITO" className="h-10 w-10 transition-transform group-hover:scale-105" />
+              </div>
+              <span className="text-2xl font-bold gradient-text">COGNITO</span>
+            </Link>
+            <div className="flex items-center space-x-6">
               <Link href="/auth/login">
-                <Button variant="ghost" data-testid="button-login">Login</Button>
+                <Button variant="ghost" size="lg" className="text-lg font-medium" data-testid="button-login">
+                  Login
+                </Button>
               </Link>
               <Link href="/auth/signup">
-                <Button data-testid="button-signup">Start Analyzing</Button>
+                <Button size="lg" className="text-lg font-semibold btn-primary" data-testid="button-signup">
+                  Start Analyzing
+                </Button>
               </Link>
             </div>
           </div>
@@ -29,97 +35,114 @@ export default function LandingPage() {
       </nav>
 
       {/* Hero Section */}
-      <section className="py-20 sm:py-24">
-        <div className="container mx-auto px-6 lg:px-8">
-          <div className="lg:grid lg:grid-cols-2 lg:gap-12 lg:items-center">
+      <section className="section-spacing">
+        <div className="container mx-auto container-spacing">
+          <div className="lg:grid lg:grid-cols-2 lg:gap-16 lg:items-center">
             <div className="text-center lg:text-left">
-              <h1 className="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-foreground mb-6">
-                Understand. <br />Before you click.
-              </h1>
-              <p className="text-xl text-muted-foreground mb-8">
-                COGNITO accelerates SOC analysts' decision-making with AI-powered phishing email analysis. 
-                Reduce analysis time from 10 minutes to under 30 seconds.
-              </p>
-              <div className="flex flex-col sm:flex-row gap-4 justify-center lg:justify-start">
+              <div className="element-spacing">
+                <h1 className="text-5xl sm:text-6xl lg:text-7xl font-bold tracking-tight text-foreground mb-8">
+                  Understand. <br />
+                  <span className="gradient-text">Before you click.</span>
+                </h1>
+              </div>
+              <div className="element-spacing">
+                <p className="text-2xl text-muted-foreground mb-10 leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                  COGNITO accelerates SOC analysts' decision-making with AI-powered phishing email analysis. 
+                  <strong className="text-foreground">Reduce analysis time from 10 minutes to under 30 seconds.</strong>
+                </p>
+              </div>
+              <div className="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start">
                 <Link href="/auth/signup">
-                  <Button size="lg" className="text-lg px-8" data-testid="button-start-analyzing">
+                  <Button size="lg" className="text-xl px-10 py-4 h-auto btn-primary" data-testid="button-start-analyzing">
                     Start Analyzing
                   </Button>
                 </Link>
                 <Link href="/demo">
-                  <Button variant="outline" size="lg" className="text-lg px-8" data-testid="button-watch-demo">
+                  <Button variant="outline" size="lg" className="text-xl px-10 py-4 h-auto border-2" data-testid="button-watch-demo">
                     Watch Demo
                   </Button>
                 </Link>
               </div>
             </div>
             
-            <div className="mt-12 lg:mt-0">
-              <img 
-                src={overwhelmedAnalyst} 
-                alt="Overwhelmed Security Analyst" 
-                className="w-full h-auto rounded-lg shadow-lg"
-              />
+            <div className="mt-16 lg:mt-0">
+              <div className="relative">
+                <img 
+                  src={overwhelmedAnalyst} 
+                  alt="Overwhelmed Security Analyst" 
+                  className="w-full h-auto rounded-2xl shadow-2xl card-elevated"
+                />
+                <div className="absolute inset-0 rounded-2xl bg-gradient-to-t from-black/20 to-transparent"></div>
+              </div>
             </div>
           </div>
 
           {/* Stats Section */}
-          <div className="mt-20 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
-            <div>
-              <div className="text-3xl font-bold text-primary mb-2">30 seconds</div>
-              <div className="text-sm text-muted-foreground">Average analysis time</div>
+          <div className="mt-24 grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+            <div className="group">
+              <div className="text-5xl font-bold gradient-text mb-4 group-hover:scale-105 transition-transform">30 seconds</div>
+              <div className="text-lg text-muted-foreground font-medium">Average analysis time</div>
             </div>
-            <div>
-              <div className="text-3xl font-bold text-primary mb-2">5x</div>
-              <div className="text-sm text-muted-foreground">Faster Analysis</div>
+            <div className="group">
+              <div className="text-5xl font-bold gradient-text mb-4 group-hover:scale-105 transition-transform">5x</div>
+              <div className="text-lg text-muted-foreground font-medium">Faster Analysis</div>
             </div>
-            <div>
-              <div className="text-3xl font-bold text-primary mb-2">95%</div>
-              <div className="text-sm text-muted-foreground">Accuracy Rate</div>
+            <div className="group">
+              <div className="text-5xl font-bold gradient-text mb-4 group-hover:scale-105 transition-transform">95%</div>
+              <div className="text-lg text-muted-foreground font-medium">Accuracy Rate</div>
             </div>
-            <div>
-              <div className="text-3xl font-bold text-primary mb-2">10k+</div>
-              <div className="text-sm text-muted-foreground">Emails Analyzed</div>
+            <div className="group">
+              <div className="text-5xl font-bold gradient-text mb-4 group-hover:scale-105 transition-transform">10k+</div>
+              <div className="text-lg text-muted-foreground font-medium">Emails Analyzed</div>
             </div>
           </div>
         </div>
       </section>
 
       {/* Features Section */}
-      <section className="py-20 bg-gray-50">
-        <div className="container mx-auto px-6 lg:px-8">
-          <div className="text-center mb-16">
-            <h2 className="text-3xl sm:text-4xl font-bold text-foreground mb-4">
-              Powerful Features for Security Teams
+      <section className="section-spacing bg-secondary/30">
+        <div className="container mx-auto container-spacing">
+          <div className="text-center mb-20">
+            <h2 className="text-4xl sm:text-5xl font-bold text-foreground mb-6">
+              Powerful Features for <span className="gradient-text">Security Teams</span>
             </h2>
-            <p className="text-xl text-muted-foreground">
+            <p className="text-2xl text-muted-foreground max-w-3xl mx-auto leading-relaxed">
               Everything you need to analyze phishing threats quickly and accurately
             </p>
           </div>
 
-          <div className="grid md:grid-cols-3 gap-8">
-            <Card className="border-border bg-card shadow-sm">
-              <CardContent className="p-8">
-                <h3 className="text-xl font-semibold text-foreground mb-4">Instant Analysis</h3>
-                <p className="text-muted-foreground">
+          <div className="grid md:grid-cols-3 gap-10">
+            <Card className="border-border bg-card card-elevated group hover:border-primary/20 transition-all duration-300">
+              <CardContent className="p-10">
+                <div className="w-16 h-16 bg-primary/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-primary/20 transition-colors">
+                  <div className="w-8 h-8 bg-primary rounded group-hover:scale-110 transition-transform"></div>
+                </div>
+                <h3 className="text-2xl font-semibold text-foreground mb-4">Instant Analysis</h3>
+                <p className="text-lg text-muted-foreground leading-relaxed">
                   AI-powered analysis provides results in under 30 seconds with detailed threat assessment
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="border-border bg-card shadow-sm">
-              <CardContent className="p-8">
-                <h3 className="text-xl font-semibold text-foreground mb-4">Risk Scoring</h3>
-                <p className="text-muted-foreground">
+            <Card className="border-border bg-card card-elevated group hover:border-accent/20 transition-all duration-300">
+              <CardContent className="p-10">
+                <div className="w-16 h-16 bg-accent/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-accent/20 transition-colors">
+                  <div className="w-8 h-8 bg-accent rounded group-hover:scale-110 transition-transform"></div>
+                </div>
+                <h3 className="text-2xl font-semibold text-foreground mb-4">Risk Scoring</h3>
+                <p className="text-lg text-muted-foreground leading-relaxed">
                   Contextual risk assessment with confidence levels and detailed reasoning
                 </p>
               </CardContent>
             </Card>
 
-            <Card className="border-border bg-card shadow-sm">
-              <CardContent className="p-8">
-                <h3 className="text-xl font-semibold text-foreground mb-4">Team Collaboration</h3>
-                <p className="text-muted-foreground">
+            <Card className="border-border bg-card card-elevated group hover:border-success/20 transition-all duration-300">
+              <CardContent className="p-10">
+                <div className="w-16 h-16 bg-success/10 rounded-xl flex items-center justify-center mb-6 group-hover:bg-success/20 transition-colors">
+                  <div className="w-8 h-8 bg-success rounded group-hover:scale-110 transition-transform"></div>
+                </div>
+                <h3 className="text-2xl font-semibold text-foreground mb-4">Team Collaboration</h3>
+                <p className="text-lg text-muted-foreground leading-relaxed">
                   Share analysis results and collaborate with your security team in real-time
                 </p>
               </CardContent>
@@ -187,19 +210,23 @@ export default function LandingPage() {
 
 
       {/* CTA Section */}
-      <section className="py-20 bg-primary text-white">
-        <div className="container mx-auto px-6 lg:px-8 text-center">
-          <h2 className="text-3xl sm:text-4xl font-bold mb-6">
-            Ready to Transform Your Security Operations?
-          </h2>
-          <p className="text-xl mb-8 opacity-90 max-w-2xl mx-auto">
-            Join thousands of security professionals who trust COGNITO for faster, more accurate phishing analysis.
-          </p>
-          <Link href="/auth/signup">
-            <Button size="lg" variant="secondary" className="text-lg px-8" data-testid="button-get-started-now">
-              Get Started Now
-            </Button>
-          </Link>
+      <section className="section-spacing bg-gradient-to-br from-primary via-primary to-accent text-white relative overflow-hidden">
+        <div className="absolute inset-0 cyber-grid opacity-20"></div>
+        <div className="container mx-auto container-spacing text-center relative z-10">
+          <div className="max-w-4xl mx-auto">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-8 leading-tight">
+              Ready to Transform Your <br />
+              <span className="text-white/90">Security Operations?</span>
+            </h2>
+            <p className="text-2xl mb-12 opacity-90 max-w-3xl mx-auto leading-relaxed">
+              Join thousands of security professionals who trust COGNITO for faster, more accurate phishing analysis.
+            </p>
+            <Link href="/auth/signup">
+              <Button size="lg" variant="secondary" className="text-xl px-12 py-6 h-auto font-semibold hover:scale-105 transition-all duration-200" data-testid="button-get-started-now">
+                Get Started Now
+              </Button>
+            </Link>
+          </div>
         </div>
       </section>
     </div>
