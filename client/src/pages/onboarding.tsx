@@ -46,8 +46,8 @@ export default function OnboardingPage() {
     const updatedUser = { ...userData, role, onboardingCompleted: true };
     localStorage.setItem("cognito_user", JSON.stringify(updatedUser));
     
-    // Redirect to main application
-    setLocation("/dashboard");
+    // Force page refresh to update authentication state
+    window.location.href = "/dashboard";
   };
 
   const roles = [
