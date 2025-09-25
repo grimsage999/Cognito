@@ -9,6 +9,7 @@ import {
   type InsertAuditLog,
   type User,
   type InsertUser,
+  type UpsertUser,
   type Correlation,
   type InsertCorrelation,
   type Playbook,
@@ -53,7 +54,9 @@ export interface IStorage {
   createAuditEntry(entry: InsertAuditLog): Promise<AuditLog>;
 
   // User operations
+  // (IMPORTANT) these user operations are mandatory for Replit Auth.
   getUser(id: string): Promise<User | undefined>;
+  upsertUser(user: UpsertUser): Promise<User>;
   getUserByUsername(username: string): Promise<User | undefined>;
   createUser(user: InsertUser): Promise<User>;
 
@@ -166,13 +169,31 @@ export class DatabaseStorage implements IStorage {
     return newEntry;
   }
 
+  // User operations
+  // (IMPORTANT) these user operations are mandatory for Replit Auth.
+
   async getUser(id: string): Promise<User | undefined> {
     const [user] = await getDb().select().from(users).where(eq(users.id, id));
     return user || undefined;
   }
 
+  async upsertUser(userData: UpsertUser): Promise<User> {
+    const [user] = await getDb()
+      .insert(users)
+      .values(userData)
+      .onConflictDoUpdate({
+        target: users.id,
+        set: {
+          ...userData,
+          updatedAt: new Date(),
+        },
+      })
+      .returning();
+    return user;
+  }
+
   async getUserByUsername(username: string): Promise<User | undefined> {
-    const [user] = await getDb().select().from(users).where(eq(users.username, username));
+    const [user] = await getDb().select().from(users).where(eq(users.email, username));
     return user || undefined;
   }
 
@@ -514,9 +535,19 @@ export class StorageManager implements IStorage {
     return storage.createAuditEntry(entry);
   }
 
-  async getUsers(): Promise<User[]> {
+  async getUser(id: string): Promise<User | undefined> {
     const storage = await this.getStorage();
-    return storage.getUsers();
+    return storage.getUser(id);
+  }
+
+  async upsertUser(user: UpsertUser): Promise<User> {
+    const storage = await this.getStorage();
+    return storage.upsertUser(user);
+  }
+
+  async getUserByUsername(username: string): Promise<User | undefined> {
+    const storage = await this.getStorage();
+    return storage.getUserByUsername(username);
   }
 
   async createUser(user: InsertUser): Promise<User> {
@@ -567,6 +598,21 @@ export class StorageManager implements IStorage {
   async createPlaybookExecution(execution: InsertPlaybookExecution): Promise<PlaybookExecution> {
     const storage = await this.getStorage();
     return storage.createPlaybookExecution(execution);
+  }
+
+  async updatePlaybook(id: string, playbook: Partial<Playbook>): Promise<Playbook | undefined> {
+    const storage = await this.getStorage();
+    return storage.updatePlaybook(id, playbook);
+  }
+
+  async deletePlaybook(id: string): Promise<boolean> {
+    const storage = await this.getStorage();
+    return storage.deletePlaybook(id);
+  }
+
+  async deletePlaybookAction(id: string): Promise<boolean> {
+    const storage = await this.getStorage();
+    return storage.deletePlaybookAction(id);
   }
 
   async updatePlaybookExecution(id: string, execution: Partial<PlaybookExecution>): Promise<PlaybookExecution | undefined> {

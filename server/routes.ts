@@ -9,11 +9,26 @@ import { emailService } from "./email-service";
 import { siemIntegration } from "./siem-integration";
 import { emailAnalysisService } from "./email-analysis";
 import { mitreAttackService } from "./mitre-attack";
+import { setupAuth, isAuthenticated } from "./replitAuth";
 import { z } from "zod";
 
 export async function registerRoutes(app: Express): Promise<Server> {
-  // Alert routes
-  app.get("/api/alerts", async (req, res) => {
+  // Auth middleware
+  await setupAuth(app);
+
+  // Auth routes
+  app.get('/api/auth/user', isAuthenticated, async (req: any, res) => {
+    try {
+      const userId = req.user.claims.sub;
+      const user = await storage.getUser(userId);
+      res.json(user);
+    } catch (error) {
+      console.error("Error fetching user:", error);
+      res.status(500).json({ message: "Failed to fetch user" });
+    }
+  });
+  // Protected Alert routes
+  app.get("/api/alerts", isAuthenticated, async (req, res) => {
     try {
       const alerts = await storage.getAlerts();
       res.json(alerts);
@@ -22,7 +37,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/alerts/:id", async (req, res) => {
+  app.get("/api/alerts/:id", isAuthenticated, async (req, res) => {
     try {
       const alert = await storage.getAlert(req.params.id);
       if (!alert) {
@@ -34,7 +49,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/alerts", async (req, res) => {
+  app.post("/api/alerts", isAuthenticated, async (req, res) => {
     try {
       const alertData = insertAlertSchema.parse(req.body);
       const alert = await storage.createAlert(alertData);
@@ -53,7 +68,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/alerts/:id", async (req, res) => {
+  app.patch("/api/alerts/:id", isAuthenticated, async (req, res) => {
     try {
       const alert = await storage.updateAlert(req.params.id, req.body);
       if (!alert) {
@@ -65,8 +80,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Threat Intelligence routes
-  app.get("/api/threat-intelligence/:alertId", async (req, res) => {
+  // Protected Threat Intelligence routes
+  app.get("/api/threat-intelligence/:alertId", isAuthenticated, async (req, res) => {
     try {
       let intel = await storage.getThreatIntelligence(req.params.alertId);
       
@@ -121,8 +136,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // IOC routes
-  app.get("/api/iocs", async (req, res) => {
+  // Protected IOC routes
+  app.get("/api/iocs", isAuthenticated, async (req, res) => {
     try {
       const alertId = req.query.alertId as string;
       const iocs = await storage.getIOCs(alertId);
@@ -132,7 +147,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/iocs/parse", async (req, res) => {
+  app.post("/api/iocs/parse", isAuthenticated, async (req, res) => {
     try {
       const { text } = req.body;
       if (!text) {
@@ -179,7 +194,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/iocs/enrich", async (req, res) => {
+  app.post("/api/iocs/enrich", isAuthenticated, async (req, res) => {
     try {
       const { iocType, iocValue } = req.body;
       if (!iocType || !iocValue) {
@@ -226,8 +241,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Threat feed management routes
-  app.get("/api/threat-feeds/status", async (req, res) => {
+  // Protected Threat feed management routes
+  app.get("/api/threat-feeds/status", isAuthenticated, async (req, res) => {
     try {
       const feedStatus = threatIntelManager.getFeedStatus();
       res.json({
@@ -242,8 +257,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Audit log routes
-  app.get("/api/audit-log", async (req, res) => {
+  // Protected Audit log routes
+  app.get("/api/audit-log", isAuthenticated, async (req, res) => {
     try {
       const logs = await storage.getAuditLog();
       res.json(logs);
@@ -252,7 +267,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/audit-log", async (req, res) => {
+  app.post("/api/audit-log", isAuthenticated, async (req, res) => {
     try {
       console.log("Audit log request body:", JSON.stringify(req.body, null, 2));
       // Temporarily bypass schema validation
@@ -271,8 +286,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Metrics routes
-  app.get("/api/metrics/:role", async (req, res) => {
+  // Protected Metrics routes
+  app.get("/api/metrics/:role", isAuthenticated, async (req, res) => {
     try {
       const { role } = req.params;
       const alerts = await storage.getAlerts();
@@ -322,8 +337,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Correlation Engine routes
-  app.get("/api/correlations/:alertId", async (req, res) => {
+  // Protected Correlation Engine routes
+  app.get("/api/correlations/:alertId", isAuthenticated, async (req, res) => {
     try {
       const analysis = await correlationEngine.analyzeAlert(req.params.alertId);
       res.json(analysis);
@@ -335,7 +350,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/correlations/:alertId/stored", async (req, res) => {
+  app.get("/api/correlations/:alertId/stored", isAuthenticated, async (req, res) => {
     try {
       const correlations = await storage.getCorrelations(req.params.alertId);
       res.json(correlations);
@@ -344,7 +359,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/correlations/batch-analyze", async (req, res) => {
+  app.post("/api/correlations/batch-analyze", isAuthenticated, async (req, res) => {
     try {
       await correlationEngine.runBatchCorrelationAnalysis();
       res.json({ success: true, message: "Batch correlation analysis completed" });
@@ -353,8 +368,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Playbook routes
-  app.get("/api/playbooks", async (req, res) => {
+  // Protected Playbook routes
+  app.get("/api/playbooks", isAuthenticated, async (req, res) => {
     try {
       const playbooks = await storage.getPlaybooks();
       res.json(playbooks);
@@ -363,7 +378,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/playbooks/:id", async (req, res) => {
+  app.get("/api/playbooks/:id", isAuthenticated, async (req, res) => {
     try {
       const playbook = await storage.getPlaybook(req.params.id);
       if (!playbook) {
@@ -375,7 +390,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/playbooks", async (req, res) => {
+  app.post("/api/playbooks", isAuthenticated, async (req, res) => {
     try {
       const playbookData = insertPlaybookSchema.parse(req.body);
       const playbook = await storage.createPlaybook(playbookData);
@@ -388,7 +403,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/playbooks/:id", async (req, res) => {
+  app.patch("/api/playbooks/:id", isAuthenticated, async (req, res) => {
     try {
       const playbook = await storage.updatePlaybook(req.params.id, req.body);
       if (!playbook) {
@@ -400,7 +415,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.delete("/api/playbooks/:id", async (req, res) => {
+  app.delete("/api/playbooks/:id", isAuthenticated, async (req, res) => {
     try {
       const success = await storage.deletePlaybook(req.params.id);
       if (!success) {
@@ -412,8 +427,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Playbook Actions routes
-  app.get("/api/playbooks/:id/actions", async (req, res) => {
+  // Protected Playbook Actions routes
+  app.get("/api/playbooks/:id/actions", isAuthenticated, async (req, res) => {
     try {
       const actions = await storage.getPlaybookActions(req.params.id);
       res.json(actions);
@@ -422,7 +437,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/playbooks/:id/actions", async (req, res) => {
+  app.post("/api/playbooks/:id/actions", isAuthenticated, async (req, res) => {
     try {
       const actionData = insertPlaybookActionSchema.parse({
         ...req.body,
@@ -438,8 +453,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Playbook Executions routes
-  app.get("/api/playbook-executions", async (req, res) => {
+  // Protected Playbook Executions routes
+  app.get("/api/playbook-executions", isAuthenticated, async (req, res) => {
     try {
       const alertId = req.query.alertId as string;
       const executions = await storage.getPlaybookExecutions(alertId);
@@ -449,8 +464,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Manual playbook execution
-  app.post("/api/playbooks/:id/execute", async (req, res) => {
+  // Protected Manual playbook execution
+  app.post("/api/playbooks/:id/execute", isAuthenticated, async (req, res) => {
     try {
       const { alertId } = req.body;
       if (!alertId) {
@@ -474,8 +489,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Email Notification routes
-  app.get("/api/email/config", async (req, res) => {
+  // Protected Email Notification routes
+  app.get("/api/email/config", isAuthenticated, async (req, res) => {
     try {
       const config = emailService.getConfig();
       res.json({
@@ -488,7 +503,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.patch("/api/email/config", async (req, res) => {
+  app.patch("/api/email/config", isAuthenticated, async (req, res) => {
     try {
       const updateSchema = z.object({
         enabled: z.boolean().optional(),
@@ -513,8 +528,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Send test email
-  app.post("/api/email/test", async (req, res) => {
+  // Protected Send test email
+  app.post("/api/email/test", isAuthenticated, async (req, res) => {
     try {
       const testSchema = z.object({
         to: z.array(z.string().email()),
@@ -544,8 +559,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // Send alert notification manually
-  app.post("/api/email/alert-notification", async (req, res) => {
+  // Protected Send alert notification manually
+  app.post("/api/email/alert-notification", isAuthenticated, async (req, res) => {
     try {
       const { alertId, type } = req.body;
       if (!alertId) {
@@ -581,8 +596,8 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  // SIEM Integration routes
-  app.get("/api/siem/status", async (req, res) => {
+  // Protected SIEM Integration routes
+  app.get("/api/siem/status", isAuthenticated, async (req, res) => {
     try {
       const connectedPlatforms = siemIntegration.getConnectedPlatforms();
       const statistics = siemIntegration.getStatistics();
@@ -598,7 +613,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/siem/connect/:platform", async (req, res) => {
+  app.post("/api/siem/connect/:platform", isAuthenticated, async (req, res) => {
     try {
       const platform = req.params.platform;
       const success = await siemIntegration.connectToPlatform(platform as any);
@@ -613,7 +628,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/siem/disconnect/:platform", async (req, res) => {
+  app.post("/api/siem/disconnect/:platform", isAuthenticated, async (req, res) => {
     try {
       const platform = req.params.platform;
       await siemIntegration.disconnectFromPlatform(platform as any);
@@ -628,7 +643,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/siem/test-connections", async (req, res) => {
+  app.get("/api/siem/test-connections", isAuthenticated, async (req, res) => {
     try {
       const results = await siemIntegration.testAllConnections();
       res.json({ results });
@@ -637,7 +652,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/siem/fetch-events/:platform", async (req, res) => {
+  app.post("/api/siem/fetch-events/:platform", isAuthenticated, async (req, res) => {
     try {
       const platform = req.params.platform;
       const { limit = 50 } = req.body;
@@ -661,7 +676,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     headers: z.record(z.string()).optional()
   });
 
-  app.post("/api/email/analyze", async (req, res) => {
+  app.post("/api/email/analyze", isAuthenticated, async (req, res) => {
     try {
       const { email_content, headers } = emailAnalysisSchema.parse(req.body);
       
@@ -698,7 +713,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/email/analysis/:id", async (req, res) => {
+  app.get("/api/email/analysis/:id", isAuthenticated, async (req, res) => {
     try {
       // In a real implementation, you'd store analysis results
       // For now, return a placeholder response
@@ -709,7 +724,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // MITRE ATT&CK API routes
-  app.get("/api/mitre/technique/:id", async (req, res) => {
+  app.get("/api/mitre/technique/:id", isAuthenticated, async (req, res) => {
     try {
       const technique = await mitreAttackService.getTechnique(req.params.id);
       if (!technique) {
@@ -722,7 +737,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/mitre/tactic/:id", async (req, res) => {
+  app.get("/api/mitre/tactic/:id", isAuthenticated, async (req, res) => {
     try {
       const tactic = await mitreAttackService.getTactic(req.params.id);
       if (!tactic) {
@@ -735,7 +750,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/mitre/tactics", async (req, res) => {
+  app.get("/api/mitre/tactics", isAuthenticated, async (req, res) => {
     try {
       const tactics = await mitreAttackService.getAllTactics();
       res.json(tactics);
@@ -745,7 +760,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/mitre/search", async (req, res) => {
+  app.get("/api/mitre/search", isAuthenticated, async (req, res) => {
     try {
       const query = req.query.q as string;
       const limit = parseInt(req.query.limit as string) || 10;
@@ -762,7 +777,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/mitre/status", async (req, res) => {
+  app.get("/api/mitre/status", isAuthenticated, async (req, res) => {
     try {
       const status = mitreAttackService.getStatus();
       res.json(status);
@@ -772,7 +787,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/mitre/refresh", async (req, res) => {
+  app.post("/api/mitre/refresh", isAuthenticated, async (req, res) => {
     try {
       await mitreAttackService.refresh();
       res.json({ message: "MITRE ATT&CK data refreshed successfully" });
@@ -783,7 +798,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
   });
 
   // Quick Actions API Routes
-  app.post("/api/incidents", async (req, res) => {
+  app.post("/api/incidents", isAuthenticated, async (req, res) => {
     try {
       const incidentData = {
         id: `incident-${Date.now()}`,
@@ -816,7 +831,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.post("/api/share", async (req, res) => {
+  app.post("/api/share", isAuthenticated, async (req, res) => {
     try {
       const shareData = {
         id: `share-${Date.now()}`,
@@ -847,7 +862,7 @@ export async function registerRoutes(app: Express): Promise<Server> {
     }
   });
 
-  app.get("/api/export", async (req, res) => {
+  app.get("/api/export", isAuthenticated, async (req, res) => {
     try {
       const exportType = req.query.type as string || "full";
       const format = req.query.format as string || "json";

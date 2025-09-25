@@ -19,16 +19,16 @@ export default function LandingPage() {
               <span className="text-2xl font-bold gradient-text">COGNITO</span>
             </Link>
             <div className="flex items-center space-x-6">
-              <Link href="/auth/login">
+              <a href="/api/login">
                 <Button variant="ghost" size="lg" className="text-lg font-medium" data-testid="button-login">
                   Login
                 </Button>
-              </Link>
-              <Link href="/auth/signup">
+              </a>
+              <a href="/api/login">
                 <Button size="lg" className="text-lg font-semibold btn-primary" data-testid="button-signup">
                   Start Analyzing
                 </Button>
-              </Link>
+              </a>
             </div>
           </div>
         </div>
@@ -52,11 +52,11 @@ export default function LandingPage() {
                 </p>
               </div>
               <div className="flex flex-col sm:flex-row gap-6 justify-center lg:justify-start">
-                <Link href="/auth/signup">
+                <a href="/api/login">
                   <Button size="lg" className="text-xl px-10 py-4 h-auto btn-primary" data-testid="button-start-analyzing">
                     Start Analyzing
                   </Button>
-                </Link>
+                </a>
                 <Link href="/demo">
                   <Button variant="outline" size="lg" className="text-xl px-10 py-4 h-auto border-2" data-testid="button-watch-demo">
                     Watch Demo
@@ -221,11 +221,11 @@ export default function LandingPage() {
             <p className="text-2xl mb-12 opacity-90 max-w-3xl mx-auto leading-relaxed">
               Join thousands of security professionals who trust COGNITO for faster, more accurate phishing analysis.
             </p>
-            <Link href="/auth/signup">
+            <a href="/api/login">
               <Button size="lg" variant="secondary" className="text-xl px-12 py-6 h-auto font-semibold hover:scale-105 transition-all duration-200" data-testid="button-get-started-now">
                 Get Started Now
               </Button>
-            </Link>
+            </a>
           </div>
         </div>
       </section>

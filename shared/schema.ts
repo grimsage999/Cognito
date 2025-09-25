@@ -1,5 +1,5 @@
 import { sql } from "drizzle-orm";
-import { pgTable, text, varchar, timestamp, integer, boolean, jsonb } from "drizzle-orm/pg-core";
+import { pgTable, text, varchar, timestamp, integer, boolean, jsonb, index } from "drizzle-orm/pg-core";
 import { createInsertSchema } from "drizzle-zod";
 import { z } from "zod";
 
@@ -51,11 +51,30 @@ export const auditLog = pgTable("audit_log", {
   metadata: jsonb("metadata")
 });
 
+// Session storage table.
+// (IMPORTANT) This table is mandatory for Replit Auth, don't drop it.
+export const sessions = pgTable(
+  "sessions",
+  {
+    sid: varchar("sid").primaryKey(),
+    sess: jsonb("sess").notNull(),
+    expire: timestamp("expire").notNull(),
+  },
+  (table) => [index("IDX_session_expire").on(table.expire)],
+);
+
+// User storage table.
+// (IMPORTANT) This table is mandatory for Replit Auth, don't drop it.
 export const users = pgTable("users", {
   id: varchar("id").primaryKey().default(sql`gen_random_uuid()`),
-  username: text("username").notNull().unique(),
-  role: text("role").notNull(), // analyst, manager, executive
-  clearanceLevel: integer("clearance_level").default(1)
+  email: varchar("email").unique(),
+  firstName: varchar("first_name"),
+  lastName: varchar("last_name"),
+  profileImageUrl: varchar("profile_image_url"),
+  role: text("role").default("analyst"), // analyst, manager, executive
+  clearanceLevel: integer("clearance_level").default(1),
+  createdAt: timestamp("created_at").defaultNow(),
+  updatedAt: timestamp("updated_at").defaultNow(),
 });
 
 export const correlations = pgTable("correlations", {
@@ -124,7 +143,14 @@ export const insertAuditLogSchema = createInsertSchema(auditLog).omit({
 });
 
 export const insertUserSchema = createInsertSchema(users).omit({
-  id: true
+  id: true,
+  createdAt: true,
+  updatedAt: true
+});
+
+export const upsertUserSchema = createInsertSchema(users).omit({
+  createdAt: true,
+  updatedAt: true
 });
 
 export const insertCorrelationSchema = createInsertSchema(correlations).omit({
@@ -158,6 +184,7 @@ export type AuditLog = typeof auditLog.$inferSelect;
 export type InsertAuditLog = z.infer<typeof insertAuditLogSchema>;
 export type User = typeof users.$inferSelect;
 export type InsertUser = z.infer<typeof insertUserSchema>;
+export type UpsertUser = z.infer<typeof upsertUserSchema>;
 export type Correlation = typeof correlations.$inferSelect;
 export type InsertCorrelation = z.infer<typeof insertCorrelationSchema>;
 export type Playbook = typeof playbooks.$inferSelect;
