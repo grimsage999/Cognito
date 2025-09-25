@@ -1,0 +1,15 @@
+<svg viewBox="0 0 100 100" xmlns="http://www.w3.org/2000/svg">
+  <rect width="100" height="100" rx="16" fill="currentColor"/>
+  <g fill="white" transform="translate(20, 25)">
+    <!-- Elephant body -->
+    <ellipse cx="30" cy="25" rx="25" ry="20"/>
+    <!-- Elephant head -->
+    <circle cx="45" cy="15" r="15"/>
+    <!-- Elephant trunk -->
+    <path d="M 35 8 Q 25 5 20 12 Q 15 18 18 25 Q 22 30 28 25" stroke="white" stroke-width="4" fill="none"/>
+    <!-- Elephant eye -->
+    <circle cx="45" cy="12" r="2" fill="currentColor"/>
+    <!-- Elephant ear -->
+    <ellipse cx="55" cy="15" rx="8" ry="12"/>
+  </g>
+</svg>
