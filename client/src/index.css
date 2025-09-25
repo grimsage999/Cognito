@@ -74,6 +74,11 @@
   --chart-3: 120 84% 45%;
   --chart-4: 45 84% 55%;
   --chart-5: 0 84% 55%;
+  
+  /* Text Outline Utilities */
+  --text-outline-sm: 1px 1px 2px rgba(0, 0, 0, 0.8);
+  --text-outline-md: 2px 2px 4px rgba(0, 0, 0, 0.8);
+  --text-outline-lg: 3px 3px 6px rgba(0, 0, 0, 0.8);
 }
 
 /* Main App Dark Theme - Keep for dashboard/email-analysis */
@@ -176,11 +181,20 @@
     50% { background-position: 100% 50%; }
   }
   
-  /* Professional Spacing Utilities */
-  .section-spacing { padding: var(--spacing-5xl) 0; }
-  .container-spacing { padding: 0 var(--spacing-xl); }
-  .element-spacing { margin-bottom: var(--spacing-xl); }
-  .tight-spacing { margin-bottom: var(--spacing-md); }
+  /* Professional Spacing Utilities - REDUCED NEGATIVE SPACE */
+  .section-spacing { padding: var(--spacing-3xl) 0; }
+  .container-spacing { padding: 0 var(--spacing-lg); }
+  .element-spacing { margin-bottom: var(--spacing-lg); }
+  .tight-spacing { margin-bottom: var(--spacing-sm); }
+  
+  /* Text outline utilities for better visibility */
+  .text-outline-sm { text-shadow: var(--text-outline-sm); }
+  .text-outline-md { text-shadow: var(--text-outline-md); }
+  .text-outline-lg { text-shadow: var(--text-outline-lg); }
+  .text-white-outlined {
+    color: white;
+    text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.8), 1px 1px 2px rgba(0, 0, 0, 0.6);
+  }
   
   /* Enhanced Status Indicators */
   .status-pulse {

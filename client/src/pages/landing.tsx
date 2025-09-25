@@ -65,7 +65,7 @@ export default function LandingPage() {
               </div>
             </div>
             
-            <div className="mt-16 lg:mt-0">
+            <div className="mt-8 lg:mt-0">
               <div className="relative">
                 <img 
                   src={overwhelmedAnalyst} 
@@ -78,7 +78,7 @@ export default function LandingPage() {
           </div>
 
           {/* Stats Section */}
-          <div className="mt-24 grid grid-cols-2 md:grid-cols-4 gap-12 text-center">
+          <div className="mt-12 grid grid-cols-2 md:grid-cols-4 gap-8 text-center">
             <div className="group">
               <div className="text-5xl font-bold gradient-text mb-4 group-hover:scale-105 transition-transform">30 seconds</div>
               <div className="text-lg text-muted-foreground font-medium">Average analysis time</div>
@@ -198,7 +198,7 @@ export default function LandingPage() {
             </Card>
           </div>
 
-          <div className="mt-16 text-center">
+          <div className="mt-8 text-center">
             <img 
               src={teamImage} 
               alt="Security Team Collaboration" 
@@ -214,11 +214,11 @@ export default function LandingPage() {
         <div className="absolute inset-0 cyber-grid opacity-20"></div>
         <div className="container mx-auto container-spacing text-center relative z-10">
           <div className="max-w-4xl mx-auto">
-            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-8 leading-tight">
+            <h2 className="text-4xl sm:text-5xl lg:text-6xl font-bold mb-6 leading-tight text-white-outlined">
               Ready to Transform Your <br />
-              <span className="text-white/90">Security Operations?</span>
+              <span className="text-white-outlined">Security Operations?</span>
             </h2>
-            <p className="text-2xl mb-12 opacity-90 max-w-3xl mx-auto leading-relaxed">
+            <p className="text-2xl mb-8 text-white-outlined max-w-3xl mx-auto leading-relaxed">
               Join thousands of security professionals who trust COGNITO for faster, more accurate phishing analysis.
             </p>
             <a href="/api/login">
